@@ -8,8 +8,8 @@
 ![Scikit-Learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Active-brightgreen?style=for-the-badge)
 
-**An AI-driven music recommendation engine built with Scikit-Learn Cosine Similarity, FastAPI, and a high-end Spotify-inspired Streamlit UI.**  
-*Seamlessly discover Hindi, Tamil, and Punjabi tracks through acoustic similarity vectors, case-insensitive smart search, HD album artwork, and instant audio previews.*
+**An AI-driven music recommendation engine built with Scikit-Learn Cosine Similarity, FastAPI, and an interactive Streamlit experience.**
+*Discover Indian music through acoustic similarity, smart song search, album artwork, and in-app audio previews.*
 
 </div>
 
@@ -27,13 +27,14 @@
 - **Helpful Fallback**: If an unknown song is searched, the system recommends the closest matching songs from the dataset instead of showing blank errors.
 
 ### 📜 2. Real-Time Dataset Auto-Suggestions
-- **Searchable Dropdown**: Dedicated autocomplete selector pre-loaded with **12,800+ unique songs** directly from the datasheet.
-- **Dynamic Auto-Fill Pills**: Displays instant clickable match suggestions as you type in the search bar.
+- **Searchable Library**: Browse and select tracks from the song dataset.
+- **Quick Picks and Matches**: Start with featured tracks or choose a matching song suggested as you type.
+- **Surprise Me**: Pick a random track from the library and immediately explore its recommendations.
 
 ### 🎨 3. High-Definition Album Artwork & Audio Previews
 - **Live Cover Art**: Concurrently fetches HD 600x600 album artwork for the matched song and every recommended song via Apple's public iTunes Search API.
 - **30-Second In-App Playback**: Listen to audio preview samples directly inside each song card with built-in Streamlit audio players.
-- **Sub-Second Performance**: Utilizes `ThreadPoolExecutor` and in-memory caching to fetch all visuals in under **0.6 seconds**.
+- **Faster Repeat Searches**: Reuses recent recommendation responses for five minutes to avoid repeating the same API request during UI interactions.
 
 ### 🌐 4. Multi-Language Detection & Filtering
 - **Accurate Language Identification**: Distinguishes between **Hindi**, **Tamil**, **Punjabi**, and **Telugu** tracks using title markers and music artist signatures.
@@ -45,9 +46,14 @@
   - `Same as Matched Song`
 
 ### 💎 5. Modern Spotify/Apple Music Dark Aesthetic
-- Custom CSS styling featuring an obsidian backdrop (`#0b0f19`), neon green accents (`#1ed760`), cyan badges (`#22d3ee`), frosted glassmorphism containers, and typography powered by `Plus Jakarta Sans`.
+- A custom dark interface with an obsidian backdrop, lime accents, animated recommendation cards, and DM Sans / Space Grotesk typography.
 - **Matched Song Hero Card**: Highlights the source song with album cover, artist, album name, and preview player.
-- **Vibe Match Score**: Displays visual percentage scores (`⚡ 98.5% Match`) calculated from multidimensional acoustic similarity.
+- **Vibe Match Score**: Shows the similarity percentage for each recommendation.
+
+### 💚 6. Interactive Discovery and Saved Tracks
+- **Explore a Recommendation**: Use **Explore vibe** on any result to find tracks similar to it.
+- **Save Favorites**: Save tracks while browsing, then remove them from the saved list when you change your mind. Saved tracks last for the current app session.
+- **Tune Results**: Choose a language filter and the number of recommendations before searching.
 
 ---
 
