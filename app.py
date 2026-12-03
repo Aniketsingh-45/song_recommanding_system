@@ -8,7 +8,7 @@ import requests
 import streamlit as st
 
 
-API_URL = "http://127.0.0.1:8000"
+API_URL = "https://song-recommanding-system.onrender.com".rstrip("/")
 FALLBACK_ART = "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&auto=format&fit=crop&q=85"
 
 st.set_page_config(
@@ -254,8 +254,14 @@ if active_search:
                                 st.rerun()
             elif status_code == 404:
                 detail = data.get("detail", {})
-                st.warning(detail.get("message", f"We couldn't find “{active_search['query']}”. Try a different spelling or choose a quick match above."))
-                suggestions = detail.get("suggestions", [])
+                default_message = f"We couldn't find “{active_search['query']}”. Try a different spelling or choose a quick match above."
+                if isinstance(detail, dict):
+                    message = detail.get("message", default_message)
+                    suggestions = detail.get("suggestions", [])
+                else:
+                    message = str(detail) if detail else default_message
+                    suggestions = []
+                st.warning(message)
                 if suggestions:
                     st.markdown("**Maybe you meant…**")
                     suggestion_cols = st.columns(min(5, len(suggestions)))
