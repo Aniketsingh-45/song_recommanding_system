@@ -11,6 +11,8 @@
 **An AI-driven music recommendation engine built with Scikit-Learn Cosine Similarity, FastAPI, and an interactive Streamlit experience.**
 *Discover Indian music through acoustic similarity, smart song search, album artwork, and in-app audio previews.*
 
+[🎧 Try VibeSync](https://vibe-sync-pro.streamlit.app/)
+
 </div>
 
 ---
